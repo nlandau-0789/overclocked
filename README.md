@@ -1,6 +1,7 @@
 # overclocked
 SUPERBE cpu en netlists
 
+La date de naissance de ce projet est estimée à 1796140484 secondes après le premier des janviers post-1970.
 
 # roadmap
 ## corps
@@ -13,3 +14,6 @@ SUPERBE cpu en netlists
 ## idées farfelues
 - Systeme solaire synchronisé (option d'heure sur les autres planetes) (voir +)
 - Morse (+ inclusif)
+## idées supérieurement farfelues
+- Interpreteur brainfuck
+
