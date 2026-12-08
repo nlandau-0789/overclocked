@@ -17,7 +17,7 @@
   - pile r: pile de retour
   - les piles sont implémentées au niveau hardware par des gros shift registers
 ( MMU )
-- Multicoeur
+- Multicoeur (4 cpus)
   - un programme qui calcule l'heure
   - un programme qui affiche l'heure (qui tourne sur un autre coeur)
   - décrire très très très clairement la communication intercoeurs (file?)
