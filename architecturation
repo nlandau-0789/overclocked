@@ -47,6 +47,8 @@
 - push : empile les bits restants du bus, ou le bus suivant entier
 - exec : execute le haut de la pile comme bus
 
+--> préciser comment elles sont encodées binairement dans le rapport
+
 ## I/O
 - certaines cases de la ram sont branchées sur un écran directement
 - affichages 7 segments
