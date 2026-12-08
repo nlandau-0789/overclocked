@@ -23,6 +23,7 @@
   - décrire très très très clairement la communication intercoeurs (file?)
   - 4 banques de données dans la ram, si deux coeurs veulent acceder à la même banque, un arbitre décide qui y accède en premier, sinon ils y accèdent en même temps.
 - latence sur la ram
+- on communique avec la ram avec des files (même protocole que les cpus)
 
 ## Instruction Set
 - en notation polonaise inverse
