@@ -1,0 +1,51 @@
+# Architecture
+
+## Simulation
+- transpilation d'une netlist en OSL/C++, puis compilation du OSL/C++
+
+## Architecture Processeur
+- Von Neumann + 2 piles
+- Seulement des bus de multiples de 32bits (mémoire alignée sur 32bits)
+- 2**24 adresses mémoires
+- entiers sur 32bits
+- dans une case : 
+  - soit 4 instructions (hors push)
+  - soit 3 instruction + push (et le bus suivant représente un entier 32 bits)
+  - soit 0/1/2 instructions + push + entier 24/16/8 bits
+- on a deux pile qui contiennent des nombres de 39bits 
+  - pile p: pile de travail
+  - pile r: pile de retour
+  - les piles sont implémentées au niveau hardware par des gros shift registers
+( MMU )
+- Multicoeur
+  - un programme qui calcule l'heure
+  - un programme qui affiche l'heure (qui tourne sur un autre coeur)
+  - décrire très très très clairement la communication intercoeurs (file?)
+  - 4 banques de données dans la ram, si deux coeurs veulent acceder à la même banque, un arbitre décide qui y accède en premier, sinon ils y accèdent en même temps.
+- latence sur la ram
+
+## Instruction Set
+- en notation polonaise inverse
+- on lit une case de la ram, si c'est un nombre, on l'ajoute en haut de la pile, si c'est une instruction, dépile le bon nombre d'éléments, et l'execute avec les éléments dépilés 
+
+### Instructions
+- swap : échange les deux premiers éléments de la pile
+- rot : rotationne les 3 premiers elements de la pile
+- dup : duplique le premier element de la pile
+- over : duplique le deuxieme element de la pile
+- <binop> : dépile les deux premiers éléments de la pile, et empile p[0] <binop> p[1] 
+<binop> : sub | and (bitwise) | or (bitwise) | xor (bitwise)
+- <unop> : dépile le premier élément de la pile, et empile <unop> p[0]
+<unop> : neg (-) | not (~)
+- store : dépile deux fois la pile, et stocke le deuxieme élément à l'adresse donnée par le premier
+- load : dépile un nombre, interprete ce nombre comme une adresse, empile le nombre à l'adresse
+- jmpnz : dépile 2 nombres c, f, si c=0, on met pc à f
+- trans : dépile r empile p
+- snart : dépile p empile r
+- nop : ne fait rien
+- push : empile les bits restants du bus, ou le bus suivant entier
+- exec : execute le haut de la pile comme bus
+
+## I/O
+- certaines cases de la ram sont branchées sur un écran directement
+- affichages 7 segments
