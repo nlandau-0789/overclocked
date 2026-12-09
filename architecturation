@@ -12,7 +12,7 @@
   - soit 4 instructions (hors push)
   - soit 3 instruction + push (et le bus suivant représente un entier 32 bits)
   - soit 0/1/2 instructions + push + entier 24/16/8 bits
-- on a deux pile qui contiennent des nombres de 39bits 
+- on a deux pile qui contiennent des nombres de 32bits 
   - pile p: pile de travail
   - pile r: pile de retour
   - les piles sont implémentées au niveau hardware par des gros shift registers
