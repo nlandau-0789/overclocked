@@ -24,6 +24,8 @@
   - 4 banques de données dans la ram, si deux coeurs veulent acceder à la même banque, un arbitre décide qui y accède en premier, sinon ils y accèdent en même temps.
 - latence sur la ram
 - on communique avec la ram avec des files (même protocole que les cpus)
+- pour éviter la latence à chaque branch cut, chaque cpu a un cache qui contient 2**8 colonnes de ~200 instructions consécutives, suivant une arrivé de jmp : 
+  - l'assembler requiert d'indiquer par une instruction une destination possible d'un jmp, quand cette instruction est lue par le cpu, il commence à stocker dans son cache les 200 instructions suivantes. Si le jmp survient avant d'avoir caché la branche, on est obligé d'attendre la ram pour avoir la branche. (Il y a peut etre ici matière à ajouter un branch predict)
 
 ## Instruction Set
 - en notation polonaise inverse
@@ -46,6 +48,7 @@
 - nop : ne fait rien
 - push : empile les bits restants du bus, ou le bus suivant entier
 - exec : execute le haut de la pile comme bus
+- branch : signale une destination d'un jmp
 
 --> préciser comment elles sont encodées binairement dans le rapport
 
